@@ -53,6 +53,11 @@
       position: relative;
     }
 
+    body:not(.opened) {
+      overflow: hidden !important;
+      height: 100vh;
+    }
+
     /* ── FULL PAGE BACKGROUND — mobile-safe (no position:fixed on iOS) ── */
     /* Background dipasang di body agar bekerja di semua browser mobile */
     body {
@@ -499,7 +504,7 @@
     #hero {
       position: relative;
       width: min(680px, 92vw);
-      margin: 3vh auto 0;
+      margin: 1.5rem auto 0;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -2341,31 +2346,9 @@
     <div id="bg-layer-tint"></div>
   </div>
 
-  <!-- PARTICLES & 3D ROSE PETALS -->
-  <!-- #particles dihapus untuk performa mobile -->
-  <div id="rose-petals-wrap"></div>
-
-  <!-- HIDDEN SVG DEFS FOR PETALS & CHIP -->
+  <!-- HIDDEN SVG DEFS FOR ATM CHIP -->
   <svg width="0" height="0" style="position:absolute;visibility:hidden;pointer-events:none;" aria-hidden="true">
     <defs>
-      <radialGradient id="petal-grad-blush" cx="40%" cy="30%" r="70%">
-        <stop offset="0%" stop-color="#fff5ea" />
-        <stop offset="38%" stop-color="#f5d3cb" />
-        <stop offset="72%" stop-color="#cf9484" />
-        <stop offset="100%" stop-color="#995e52" />
-      </radialGradient>
-      <radialGradient id="petal-grad-gold" cx="35%" cy="25%" r="75%">
-        <stop offset="0%" stop-color="#fff9ea" />
-        <stop offset="38%" stop-color="#f0d59e" />
-        <stop offset="72%" stop-color="#c9a84c" />
-        <stop offset="100%" stop-color="#7a5518" />
-      </radialGradient>
-      <radialGradient id="petal-grad-ivory" cx="30%" cy="30%" r="70%">
-        <stop offset="0%" stop-color="#ffffff" />
-        <stop offset="42%" stop-color="#f8f2e9" />
-        <stop offset="78%" stop-color="#e3cbba" />
-        <stop offset="100%" stop-color="#a8907d" />
-      </radialGradient>
       <linearGradient id="chip-gold" x1="0%" y1="0%" x2="100%" y2="100%">
         <stop offset="0%" stop-color="#fff3ce" />
         <stop offset="45%" stop-color="#dfb746" />
@@ -3123,6 +3106,10 @@
   <script>
     // ── INTRO + GERBANG PATAHAN LOVE ──
     function openInvitation() {
+      // Pastikan posisi scroll langsung terkunci di 0 (paling atas)
+      window.scrollTo(0, 0);
+      document.body.classList.add('opened');
+
       // Mulai putar lagu saat undangan dibuka
       const bgm = document.getElementById('bgm');
       const btn = document.getElementById('music-btn');
@@ -3155,7 +3142,6 @@
       // Begitu tombol Buka Undangan diklik, cover memudar dan gerbang dengan patahan love terbuka
       setTimeout(() => {
         openGate();
-        startPetals();
       }, 350);
     }
 
@@ -3173,6 +3159,7 @@
         if (gate) gate.classList.add('gone');
         const intro = document.getElementById('intro');
         if (intro) intro.style.display = 'none';
+        window.scrollTo(0, 0);
         // Tampilkan floating bottom nav bar saat undangan telah terbuka
         const nav = document.getElementById('bottom-nav');
         if (nav) nav.classList.add('visible');
@@ -3487,61 +3474,6 @@
     }
 
     // ── GOLDEN FIREFLIES dihapus untuk performa mobile ──
-
-    // ── 3D LUXURY ROSE PETALS (CHAMPAGNE & BLUSH) ──
-    function startPetals() {
-      const wrap = document.getElementById('rose-petals-wrap');
-      if (!wrap) return;
-      wrap.innerHTML = '';
-
-      const isMobile = window.innerWidth < 600;
-      // HP: hanya 5 kelopak (sangat ringan), desktop: 14
-      if (isMobile) return; // nonaktifkan sepenuhnya di HP untuk performa
-
-      const petalTypes = ['petal-grad-blush', 'petal-grad-gold', 'petal-grad-ivory'];
-      const count = 14;
-
-      for (let i = 0; i < count; i++) {
-        const item = document.createElement('div');
-        item.className = 'rose-petal-item';
-
-        const gradId = petalTypes[i % petalTypes.length];
-        const w = 18 + Math.random() * 12;
-        const h = w * (1.25 + Math.random() * 0.2);
-        const left = Math.random() * 100;
-        const fallDur = 10 + Math.random() * 10;
-        const fallDelay = Math.random() * 12;
-        const tumbleDur = 3 + Math.random() * 2.5;
-        const sway = 20 + Math.random() * 30;
-        const op = 0.65 + Math.random() * 0.28;
-
-        item.style.cssText = `
-          left: ${left}%;
-          width: ${w.toFixed(1)}px;
-          height: ${h.toFixed(1)}px;
-          animation-duration: ${fallDur.toFixed(1)}s;
-          animation-delay: -${fallDelay.toFixed(1)}s;
-          --p-op: ${op.toFixed(2)};
-        `;
-
-        const inner = document.createElement('div');
-        inner.className = 'rose-petal-inner';
-        inner.style.cssText = `
-          animation-duration: ${tumbleDur.toFixed(1)}s;
-          --p-sway: ${sway.toFixed(1)}px;
-        `;
-
-        inner.innerHTML = `
-          <svg viewBox="0 0 32 40" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-            <path d="M 16,3 C 24,3 30,12 29,24 C 28,33 20,38 16,40 C 12,38 4,33 3,24 C 2,12 8,3 16,3 Z" fill="url(#${gradId})" />
-            <path d="M 16,7 C 16.5,18 15.5,28 16,37" stroke="rgba(255,255,255,0.3)" stroke-width="0.75" fill="none" stroke-linecap="round" />
-          </svg>
-        `;
-
-        item.appendChild(inner);
-        wrap.appendChild(item);
-      }
-    }
 
     // ── 3D HOLOGRAPHIC GOLD TILT & BORDER GLEAM ──
     function init3DTilt() {
