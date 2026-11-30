@@ -3045,7 +3045,7 @@
 
   <!-- AUDIO -->
   <audio id="bgm" preload="metadata">
-    <source src="wals-akhir-zaman.mp3" type="audio/mpeg">
+    <source src="kembang-perawan.mp3" type="audio/mpeg">
   </audio>
 
   <!-- MUSIC TOGGLE (Top-Right Floating) -->
@@ -3114,8 +3114,8 @@
       const bgm = document.getElementById('bgm');
       const btn = document.getElementById('music-btn');
       if (bgm) {
-        // Mulai dari detik ke-16 sampai full (pastikan metadata sudah siap agar tidak reset ke 0)
-        const targetTime = 16;
+        // Mulai dari sebelum reff (pre-chorus) detik ke-41.5 sampai akhir
+        const targetTime = 41.5;
         const setTimeAndPlay = () => {
           try { bgm.currentTime = targetTime; } catch(e) {}
         };
@@ -3464,7 +3464,7 @@
     const btn = document.getElementById('music-btn');
     if (bgm) {
       bgm.addEventListener('ended', () => {
-        bgm.currentTime = 16;
+        bgm.currentTime = 41.5;
         bgm.play();
       });
     }
