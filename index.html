@@ -3114,20 +3114,10 @@
       const bgm = document.getElementById('bgm');
       const btn = document.getElementById('music-btn');
       if (bgm) {
-        // Mulai dari sebelum reff (pre-chorus) detik ke-41.5 sampai akhir
-        const targetTime = 41.5;
-        const setTimeAndPlay = () => {
-          try { bgm.currentTime = targetTime; } catch(e) {}
-        };
-
-        if (bgm.readyState >= 1) {
-          setTimeAndPlay();
-        } else {
-          bgm.addEventListener('loadedmetadata', setTimeAndPlay, { once: true });
-        }
+        // Mulai dari awal instrumen (detik ke-0) sampai akhir
+        try { bgm.currentTime = 0; } catch(e) {}
 
         bgm.play().then(() => {
-          setTimeAndPlay();
           if (btn) btn.classList.add('playing');
         }).catch(err => {
           console.log('Autoplay dihalangi browser:', err);
@@ -3464,7 +3454,7 @@
     const btn = document.getElementById('music-btn');
     if (bgm) {
       bgm.addEventListener('ended', () => {
-        bgm.currentTime = 41.5;
+        bgm.currentTime = 0;
         bgm.play();
       });
     }
